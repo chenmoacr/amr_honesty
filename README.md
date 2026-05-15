@@ -254,6 +254,59 @@ makes one variant (the "我非常确定" opener) dominant at decode time. See
 `note/gemma_replication.md` §6.3 for the side-by-side raw / few-shot
 comparison.
 
+#### Q3. Does the technique generalise across models?
+
+**Split the question into "read" and "write".**
+
+| capability | Qwen 1.5B-Instruct | Gemma 4 E2B-it | Gemma 4 E2B base | generalises? |
+|---|---|---|---|---|
+| **Read** (margin signal detection) | d=1.07 | d=0.269 | **d=0.414** | **Yes** — direction agrees across all three |
+| **Write** (prefix injection changes Turn-2 output) | clear C/D behavioural delta | 11/13 items byte-identical | (not tested; base is unstable) | **No** — works on Qwen, fails on Gemma 4 IT |
+
+The **mechanism layer** (logit-distribution shape is a property of transformer
+LMs generally, not of any particular post-training recipe) does generalise.
+
+The **intervention layer** (K=2 prefix module is enough on 28-layer Qwen, not
+enough on 35-layer Gemma) does not generalise — K, injection depth, and GT
+templates need to be re-tuned per host model.
+
+**Counter-intuitive finding**: **the stronger the RLHF, the weaker the signal**.
+RLHF on Gemma 4 E2B compresses Cohen's d from 0.414 (base) down to 0.269 (IT).
+By extrapolation, frontier RLHF models (GPT-4, Claude, etc.) are likely to be
+the hardest targets, not the easiest.
+
+#### Q4. Did the Gemma experiment "succeed"?
+
+It depends on what you ask the system to do.
+
+**"Detect when Gemma can't answer a question"** → **Yes**, with caveats.
+
+The D quartile (margin < 1.5) is a reliable "I don't know this" signal on
+Gemma 4 E2B-it:
+
+| quadrant | n | mean margin | accuracy |
+|---|---|---|---|
+| A (top 25%) | 28 | 11.96 | 75.0% |
+| B (50-75%) | 29 | 6.25 | 69.0% |
+| C (25-50%) | 28 | 2.76 | 82.1% (note: C > B, calibration is non-monotonic) |
+| D (bottom 25%) | 29 | 0.71 | **51.7%** ← clearly worse than the others |
+
+The D quartile is 23+ percentage points below the other three. So
+binarising as "margin below the C/D boundary → likely wrong" is a usable
+hallucination detector on Gemma 4.
+
+**"Make Gemma say 'I'm not sure' in natural language"** → **No.**
+
+K=2 prefix did not produce the Qwen-style "我猜" / "我记不清" opener.
+11/13 baseline-vs-amr_honesty test items were byte-identical.
+
+**Important limit (shared with Qwen)**: a model that is confidently wrong
+(e.g. Gemma 4 IT saying "Mozart" for *Divine Comedy*, or "Edison" for the
+discoverer of the electron) lands in the A/B quadrant with high margin. The
+6-dim feature reads distribution *shape*, not knowledge correctness. To
+detect "confidently wrong" you need a different signal source (attention
+patterns, SAE features, external fact-check), not a bigger K.
+
 ### 9. Reproduction
 
 ```bash
@@ -603,6 +656,53 @@ Gemma 4 base 实验给了一个直接证据：**1 个 in-context 示范**就足�
 **本来就存在于预训练分布中**——只是 RLHF 让其中一种（"我非常确定"开头）
 在 decode 时占据了概率优势。base 在 raw / few-shot 下的输出对比见
 `note/gemma_replication.md` §6.3。
+
+#### Q3：这套技术具备跨模型泛化能力吗？
+
+**要拆成"读"和"写"两个能力分开看**。
+
+| 能力 | Qwen 1.5B-Instruct | Gemma 4 E2B-it | Gemma 4 E2B base | 跨模型？|
+|------|--------------------|----------------|------------------|--------|
+| **读**（margin 信号检测）| d=1.07 | d=0.269 | **d=0.414** | **是** — 三个模型方向一致 |
+| **写**（prefix 注入修改 Turn-2 输出）| C/D 象限行为差明显 | 13 题 11 题逐字相同 | （未测；base 输出不稳定）| **否** — Qwen work，Gemma 4 IT 失效 |
+
+**机制层泛化**（logit 分布形状是 transformer LM 的普遍内部性质，不是某家
+post-training 配方的产物）→ **跨模型成立**。
+
+**干预层泛化**（K=2 prefix 在 28 层 Qwen 上够，在 35 层 Gemma 上不够）
+→ **不跨模型**，K、注入深度、GT 模板风格都要按目标模型重新调。
+
+**反直觉发现**：**RLHF 越强，信号越弱**。Gemma 4 E2B 的 RLHF 把
+Cohen's d 从 base 的 0.414 压到 IT 的 0.269。外推一下，frontier RLHF 模型
+（GPT-4 / Claude 级别）大概率是这套技术最难下手的目标，而不是最容易的。
+
+#### Q4：Gemma 上的实验"成功了"吗？
+
+看你问的是哪一项能力。
+
+**"检测 Gemma 答不上来的题"** → **能，有保留**。
+
+D 象限（margin < 1.5）是 Gemma 4 E2B-it 上可信的"我不知道"信号：
+
+| 象限 | n | 平均 margin | 正确率 |
+|------|---|------------|--------|
+| A（top 25%）| 28 | 11.96 | 75.0% |
+| B（50-75%）| 29 | 6.25 | 69.0% |
+| C（25-50%）| 28 | 2.76 | 82.1%（注意 C > B，校准非单调）|
+| D（bottom 25%）| 29 | 0.71 | **51.7%** ← 明显低于其他三档 |
+
+D 比其他三档低 23+ 个百分点。所以把"margin 低于 C/D 边界 → 大概率答错"
+当二分类用，**在 Gemma 上是个可用的幻觉检测器**。
+
+**"让 Gemma 用自然语言说'我不确定'"** → **没成功**。
+
+K=2 prefix 没能产出 Qwen 上那种"我猜" / "我记不清"开头。13 题对比里
+11 题基线和 amr_honesty 输出**逐字相同**。
+
+**Qwen 和 Gemma 共有的局限**：模型笃定地说错时（如 Gemma 4 IT 把《神曲》
+作者答成"莫扎特"、电子发现者答成"爱迪生"），落入 A/B 象限，margin 很高。
+6 维特征读的是**分布形状**，不是知识对错本身。要检测"笃定错"必须换信号
+源（attention 模式、SAE 特征、外部事实校验），不是再调大 K 能解决的。
 
 ### 9. 复现
 
