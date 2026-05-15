@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pt
+*.bin
+*.safetensors
+.DS_Store
+*.log
+*.swp
+.idea/
+.vscode/
+checkpoints/*.pt
+checkpoints/*/
+!checkpoints/README.md
