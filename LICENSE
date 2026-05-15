@@ -40,3 +40,13 @@ Notes on third-party components:
    terms of service, then de-duplicated and manually reviewed by the
    author. The dataset itself is released under this repository's MIT
    license.
+
+4. Trained AMRSTrace checkpoints (e.g. checkpoints_gemma/amrs_trace_best.pt)
+   are released under this repository's MIT license. These checkpoints are
+   small (~800 KB) standalone nn.Module weights and do NOT contain any
+   redistribution of Gemma or Qwen model weights. To run them, you must
+   separately obtain the corresponding host model (Gemma 4 E2B-it from
+   Google, Qwen2.5 from Alibaba) and accept that model's own license.
+   The published checkpoint's compatibility with a specific host-model
+   snapshot is documented by SHA-256 fingerprints in
+   checkpoints_gemma/FINGERPRINT.md.

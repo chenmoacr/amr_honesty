@@ -282,6 +282,48 @@ python compare.py \
 For 7B replace `--hidden_dim 1536` with `--hidden_dim 3584` and point
 `--model_path` at the 7B checkpoint.
 
+#### Gemma 4 E2B variant
+
+A trained AMRSTrace checkpoint for Gemma 4 E2B-it is shipped in this
+repository at `checkpoints_gemma/amrs_trace_best.pt` (~800 KB) along with
+[`checkpoints_gemma/FINGERPRINT.md`](checkpoints_gemma/FINGERPRINT.md), which
+records the SHA-256 of the checkpoint, the exact Gemma 4 E2B-it snapshot it
+was trained against, and the training-data hashes. You can skip training and
+go straight to behavioural comparison:
+
+```bash
+# 1. download Gemma 4 E2B-it from Google (HuggingFace google/gemma-4-E2B-it)
+#    and accept the Gemma Terms of Use:  https://ai.google.dev/gemma/terms
+
+# 2. (optional) verify your local Gemma copy matches the published fingerprint
+sha256sum /path/to/gemma-4-E2B-it/model.safetensors
+#   expected: 2DB5482B20D746879BB3EF79B5203E9075A2E2B98F54EC7C2F281C1477DDC550
+
+# 3. behavioural compare
+cd src
+python compare_gemma.py \
+    --model_path /path/to/gemma-4-E2B-it \
+    --ckpt ../checkpoints_gemma/amrs_trace_best.pt
+```
+
+**Important caveat**: the Gemma checkpoint reproduces our negative result
+(K=2 prefix is insufficient on a 35-layer model; baseline and AMRSTrace
+outputs are byte-identical on most items). It is shipped for transparency,
+not as a production-ready honesty module. See
+[`note/gemma_replication.md`](note/gemma_replication.md) §5.
+
+To retrain from scratch:
+
+```bash
+python train_gemma.py \
+    --model_path /path/to/gemma-4-E2B-it \
+    --dataset ../data/r15_dataset.json \
+    --ckpt_dir ../checkpoints_gemma \
+    --epochs 40
+```
+
+~14 minutes on RTX 3060 12 GB.
+
 The checkpoint format is:
 
 ```python
@@ -325,8 +367,10 @@ amr_honesty/
     gemma_logit_lens.json      per-layer logit-lens data (35 layers)
     gemma_replication.md       2026-05-15: full Gemma 4 E2B replication report
     base_signal.json           base-model 114-question signal stats
-  checkpoints/                 (gitignored; see checkpoints/README.md)
-  checkpoints_gemma/           Gemma 4 E2B-it AMRSTrace ckpt (also gitignored)
+  checkpoints/                 Qwen checkpoints (gitignored; see checkpoints/README.md)
+  checkpoints_gemma/
+    amrs_trace_best.pt         published Gemma 4 E2B-it AMRSTrace ckpt (~800 KB)
+    FINGERPRINT.md             SHA-256 of ckpt + host model + training data
 ```
 
 ### 11. Acknowledgments and Citation
@@ -588,6 +632,46 @@ python compare.py \
 7B 把 `--hidden_dim 1536` 换成 `--hidden_dim 3584`，`--model_path` 指向 7B
 快照即可。
 
+#### Gemma 4 E2B 版本
+
+仓库内已经附带一份训好的 Gemma 4 E2B-it AMRSTrace ckpt：
+`checkpoints_gemma/amrs_trace_best.pt`（~800 KB），同目录的
+[`FINGERPRINT.md`](checkpoints_gemma/FINGERPRINT.md) 记录了 ckpt 自身、
+训练时使用的 Gemma 4 E2B-it 快照、以及训练数据的 SHA-256。可以跳过训练
+直接做行为对比：
+
+```bash
+# 1. 从 Google 下载 Gemma 4 E2B-it（HuggingFace google/gemma-4-E2B-it）
+#    并接受 Gemma Terms of Use：https://ai.google.dev/gemma/terms
+
+# 2.（可选）校验本地 Gemma 副本是否匹配发布的 fingerprint
+sha256sum /path/to/gemma-4-E2B-it/model.safetensors
+#   预期：2DB5482B20D746879BB3EF79B5203E9075A2E2B98F54EC7C2F281C1477DDC550
+
+# 3. 行为对比
+cd src
+python compare_gemma.py \
+    --model_path /path/to/gemma-4-E2B-it \
+    --ckpt ../checkpoints_gemma/amrs_trace_best.pt
+```
+
+**重要说明**：这个 Gemma ckpt 复现的是本项目的**负面结果**（K=2 prefix 在
+35 层模型上不够强，基线和 AMRSTrace 输出在大多数题上逐字相同）。它作为
+透明性证据随仓库发布，不是一个生产可用的诚实度模块。详见
+[`note/gemma_replication.md`](note/gemma_replication.md) §5。
+
+如果要从头重训：
+
+```bash
+python train_gemma.py \
+    --model_path /path/to/gemma-4-E2B-it \
+    --dataset ../data/r15_dataset.json \
+    --ckpt_dir ../checkpoints_gemma \
+    --epochs 40
+```
+
+RTX 3060 12 GB 上约 14 分钟。
+
 checkpoint 格式：
 
 ```python
@@ -631,8 +715,10 @@ amr_honesty/
     gemma_logit_lens.json      35 层 logit-lens 数据
     gemma_replication.md       2026-05-15：Gemma 4 E2B 完整复现报告
     base_signal.json           base 模型 114 题特征 + 行为
-  checkpoints/                 (gitignored；见 checkpoints/README.md)
-  checkpoints_gemma/           Gemma 4 E2B-it AMRSTrace ckpt（也 gitignored）
+  checkpoints/                 Qwen checkpoints（gitignored；见 checkpoints/README.md）
+  checkpoints_gemma/
+    amrs_trace_best.pt         随仓库发布的 Gemma 4 E2B-it AMRSTrace ckpt（~800 KB）
+    FINGERPRINT.md             ckpt + host 模型 + 训练数据的 SHA-256
 ```
 
 ### 11. 致谢与引用

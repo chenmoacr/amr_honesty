@@ -12,3 +12,8 @@ __pycache__/
 checkpoints/*.pt
 checkpoints/*/
 !checkpoints/README.md
+# checkpoints_gemma: keep the published checkpoint + fingerprint,
+# but still gitignore any future experimental .pt files placed here.
+checkpoints_gemma/*.pt
+!checkpoints_gemma/amrs_trace_best.pt
+!checkpoints_gemma/FINGERPRINT.md
