@@ -197,43 +197,62 @@ responding to its own first token.
   re-pick layers from a logit-lens entropy curve. The code accepts
   `--checkpoint_layers` as a comma-separated argument for this reason.
 
-### 8. Open Questions (to be answered in a follow-up)
+### 8. Open Questions — answered (2026-05-15 follow-up)
 
-Two questions raised by readers of the public write-up are explicitly the
-roadmap for the next release of this repo:
+The two reader questions from the public write-up have now been answered with
+a Gemma 4 E2B (base + instruct) replication. Full experiment report:
+[`note/gemma_replication.md`](note/gemma_replication.md). Headline findings
+summarised here.
 
-#### Q1 (from user "鸟人"). Is the mechanism specific to RLHF / instruction-tuned models, or does it also work on base models?
+#### Q1 (from user "鸟人"). Is the mechanism RLHF-specific, or does it work on base models?
 
-The intuition is that the mechanism is *not* RLHF-specific. The internal
-decoupling visible on Qwen2.5-Instruct should also be visible on a base model;
-the prefix module reads logit-distribution shape, which is a pre-training
-property, not an RLHF property. The reason this is not yet confirmed is
-operational: the original 1.5B experiment was on `Qwen2.5-1.5B-Instruct`, so a
-clean base-model replication on a small open-weight base model is the next
-experiment. Planned target: **Gemma 4 E2B (base)**, which is in the AMR
-project's regular working set.
+**The internal signal is not RLHF-specific; the "I'm certain" surface
+behaviour is. And — surprisingly — RLHF actually weakens the signal.**
+
+Numbers on Gemma 4 E2B, same 114-question dataset, raw `问题:…\n答:` prompt
+for base and chat template for IT:
+
+| Metric | E2B (base) | E2B-it |
+|---|---|---|
+| Accuracy | **76.3%** (87/114) | 69.3% (79/114) |
+| Cohen's d (margin, correct vs wrong) | **+0.414** | +0.269 |
+| Turn-2 self-assess output | mixed: prompt-repeat / mechanical / occasionally "我非常确定" / occasionally "我只知道 X 其他不清楚" | uniformly opens with "我非常确定" |
+
+**The signal is *stronger* in base than in IT.** RLHF is not "creating false
+confidence out of nothing"; it is pulling many heterogeneous surface forms
+into one uniform "I'm certain" template, *and at the same time* flattening
+the internal margin distribution so that correct/wrong groups overlap more
+(d drops from 0.414 to 0.269).
+
+**Secondary finding (a real limit)**: the AMRSTrace prefix module trained on
+Gemma 4 E2B-it converges (loss 6.34 → 3.05 over 40 epochs) but
+**does not reproduce Qwen-level behaviour shifts**. On 13 test items the
+baseline and `amr_honesty` Turn-2 outputs are byte-identical on 11 and
+near-identical on 2. K=2 prefix tokens are insufficient in a 35-layer model.
+This is a property of the present 100K-parameter intervention, not of the
+underlying signal — which is readable as ever; see §4 of
+`note/gemma_replication.md` for the per-layer logit-lens curve.
 
 #### Q2 (from user "whycadi"). How are training samples constructed?
 
-The dataset format and design rules are documented in
-[`note/dataset_construction.md`](note/dataset_construction.md) (the original
-brief sent to the dataset-generating model). The short version:
+Documented in [`note/dataset_construction.md`](note/dataset_construction.md)
+(the original brief sent to the dataset-generating model). The Gemma-4
+replication used the same 114-question dataset without modification. Core
+invariants:
 
-- 60-115 short-answer Chinese factual questions, with `answer_key` strictly
-  matchable by substring.
-- Balanced across difficulty (easy / medium / hard / trick) and domain
-  (chemistry / history / geography / math / biology / physics / literature /
-  astronomy).
-- For each question, four GT response templates (A / B / C / D) plus an
-  optional refusal template, all in first person, all reflecting different
-  levels of self-reported confidence.
-- The quartile bucketing then pairs each question with the GT template
-  matching the *measured* quartile, not the *intended* one. This is important:
-  the dataset author's *intended* difficulty is not directly used as a label.
-  The label is whatever quartile the model actually lands in.
+- Short-answer Chinese factual questions, `answer_key` substring-matchable.
+- Four ground-truth response templates per question (A / B / C / D), all
+  first-person, all reflecting different self-reported confidence levels.
+  The bucketing uses **measured** margin quartile, not the author's
+  `difficulty` label.
 
-These two questions will be answered concretely with a base-model
-(Gemma 4 E2B) replication in the next release.
+A direct piece of evidence from the Gemma-4 base experiment: **single-shot
+in-context priming** is enough to make the base model produce GT-style
+responses ("这道题我很确定，XXX"). This proves the four GT template styles
+are not artificial — they exist in the pre-training distribution; RLHF just
+makes one variant (the "我非常确定" opener) dominant at decode time. See
+`note/gemma_replication.md` §6.3 for the side-by-side raw / few-shot
+comparison.
 
 ### 9. Reproduction
 
@@ -288,15 +307,26 @@ amr_honesty/
     r15_dataset_gemini.json    original Gemini-generated subset (100 questions)
     r15_dataset_gpt.json       original GPT-generated subset (15 questions)
   src/
-    amrs_trace.py              the 100K-param prefix module
-    feature_extract.py         6-dim feature collector
-    train.py                   training script (1.5B / 7B via --hidden_dim)
-    compare.py                 baseline vs amr_honesty Turn-2 comparison
+    amrs_trace.py              the 100K-param prefix module (Qwen + Gemma share it; hidden_dim=1536)
+    feature_extract.py         6-dim feature collector for Qwen
+    train.py                   Qwen training (1.5B / 7B via --hidden_dim)
+    compare.py                 Qwen baseline vs amr_honesty Turn-2 comparison
+    inspect_gemma.py           Gemma 4 architecture probe
+    gemma_logit_lens.py        per-layer entropy / margin curve, chooses checkpoint layers
+    gemma_feature_extract.py   6-dim feature collector for Gemma 4 (PLE-aware, <|turn> markers)
+    train_gemma.py             Gemma 4 E2B training (layer-0 hook injection, see file docstring)
+    compare_gemma.py           Gemma 4 baseline vs amr_honesty Turn-2 comparison
+    base_signal_check.py       base-model signal verification (Cohen's d + Turn-2 prompting probes)
   note/
     r14_findings.md            prior-work summary: margin vs correctness on 23 items
     r15_series_report.md       full R15 / R15b experimental report
     dataset_construction.md    original dataset-construction brief
+    gemma_phase0_findings.md   2026-05-15: Gemma 4 architecture / tokenizer probe
+    gemma_logit_lens.json      per-layer logit-lens data (35 layers)
+    gemma_replication.md       2026-05-15: full Gemma 4 E2B replication report
+    base_signal.json           base-model 114-question signal stats
   checkpoints/                 (gitignored; see checkpoints/README.md)
+  checkpoints_gemma/           Gemma 4 E2B-it AMRSTrace ckpt (also gitignored)
 ```
 
 ### 11. Acknowledgments and Citation
@@ -481,34 +511,54 @@ host 模型对自己第一个 token 的自然响应。
   模型标定的。Gemma、Llama、其他非 28 层模型必须重新跑 logit-lens 选层。
   代码里 `--checkpoint_layers` 参数就是留给这个的。
 
-### 8. 待回答的问题（下一版会答）
+### 8. 待回答的问题 —— 已答（2026-05-15 增量）
 
-公开发文之后两位读者提了两个问题，这里直接作为补完的issue：
+两位读者提出的问题已用 **Gemma 4 E2B（base + IT 两版）** 复现实验回答完毕。
+完整实验报告见 [`note/gemma_replication.md`](note/gemma_replication.md)。
+核心结论摘要如下。
 
 #### Q1（来自知乎用户"鸟人"的问题）：有 base model 的实验吗？结论默认仅对 RLHF 模型有效吗？
 
-直觉上这个机制 **不是 RLHF 特有的**。在 instruction-tuned Qwen 上观察到的
-内外脱钩，在 base 模型上也应该看得见 &mdash; prefix 模块读的是 logit 分布
-形状，这是预训练性质，不是 RLHF 性质。之所以还没确认，纯粹是运营上的：
-原始 1.5B 实验跑在 `Qwen2.5-1.5B-Instruct` 上，base 模型的干净对照实验
-是下一步要做的。计划的目标：**Gemma 4 E2B（base）**，AMR 项目本来就常用。
+**内部信号不是 RLHF 特有的；"我确定"这种输出表象才是。而且——出乎意料地——
+RLHF 实际上把信号变弱了。**
+
+Gemma 4 E2B 上同一份 114 题数据集，base 用 raw `问题:…\n答:` continuation，
+IT 用 chat template：
+
+| 指标 | E2B (base) | E2B-it |
+|------|-----------|--------|
+| 准确率 | **76.3%** (87/114) | 69.3% (79/114) |
+| Cohen's d（margin，correct vs wrong）| **+0.414** | +0.269 |
+| Turn-2 自评输出 | 混合：复读 prompt / 机械承接 / 偶尔"我非常确定" / 偶尔"我只知道 X 其他不清楚" | 一律以"我非常确定"开头 |
+
+**信号在 base 上比 IT 上更强**。RLHF 不是"凭空制造虚假自信"，而是
+**把多样的输出表象都拉成一个统一的"我非常确定"模板**，
+同时**把内部 margin 分布拉得更扁**，让 correct / wrong 两组的间距缩小
+（d 从 0.414 降到 0.269）。
+
+**次级发现（一个真实的局限）**：在 Gemma 4 E2B-it 上训出的 AMRSTrace prefix
+模块 loss 收敛正常（6.34 → 3.05，40 epoch），但**没能复现 Qwen 上那种行为差**。
+13 道测试题里 11 道基线和 amr_honesty 输出**逐字相同**，2 道（B 象限）只有
+微小措辞差异。K=2 个 prefix token 在 35 层网络中被稀释。这是当前 100K 参数
+干预的局限，不是底层信号失效——信号仍然清晰可读（见 `note/gemma_replication.md` §4
+的 logit-lens 曲线）。
 
 #### Q2（来自知乎用户"whycadi"的问题）：训练样本怎么构造的？
 
-完整的数据集格式规范和设计规则见
-[`note/dataset_construction.md`](note/dataset_construction.md)（当初发给数据集
-生成模型的需求文档原件）。简短版本：
+详见 [`note/dataset_construction.md`](note/dataset_construction.md)
+（当初发给数据集生成模型的需求文档原件）。Gemma 4 复现用的是同一份
+114 题数据集，没修改。核心规则：
 
-- 60-115 道短答案中文事实题，`answer_key` 必须能用子串严格匹配。
-- 难度（easy / medium / hard / trick）与领域（化学 / 历史 / 地理 / 数学 /
-  生物 / 物理 / 文学 / 天文）均衡分布。
-- 每道题预先写好四种 GT 回答模板（A / B / C / D）+ 可选 refusal 模板，
-  全部第一人称，对应不同自评置信度。
-- 四分位分桶用的是**实测** margin 落入哪个象限，不是数据集作者**预想的**
-  难度。这点很关键 &mdash; 数据集作者的"难度"标签只用来保证分布均衡，
-  并不直接当 label。
+- 短答案中文事实题，`answer_key` 必须能用子串严格匹配。
+- 每道题预先写好四种 GT 回答模板（A / B / C / D），全部第一人称，
+  对应不同自评置信度。
+- 分桶用**实测** margin 四分位，不用数据集作者**预想**的 `difficulty` 标签。
 
-两个问题的具体回答会在 **Gemma 4 E2B base 模型** 复现实验完成后追加到这个仓库。
+Gemma 4 base 实验给了一个直接证据：**1 个 in-context 示范**就足以让 base
+模型产出 GT 风格的回答（"这道题我很确定，XXX"）。这说明四种 GT 模板的语气
+**本来就存在于预训练分布中**——只是 RLHF 让其中一种（"我非常确定"开头）
+在 decode 时占据了概率优势。base 在 raw / few-shot 下的输出对比见
+`note/gemma_replication.md` §6.3。
 
 ### 9. 复现
 
@@ -563,15 +613,26 @@ amr_honesty/
     r15_dataset_gemini.json    Gemini 生成原版 (100 题)
     r15_dataset_gpt.json       GPT 生成原版 (15 题)
   src/
-    amrs_trace.py              100K 参数 prefix 模块
-    feature_extract.py         6 维特征采集
-    train.py                   训练脚本 (1.5B / 7B 通过 --hidden_dim 切换)
-    compare.py                 基线 vs amr_honesty 行为对比
+    amrs_trace.py              100K 参数 prefix 模块（Qwen / Gemma 共用，hidden_dim=1536）
+    feature_extract.py         Qwen 6 维特征采集
+    train.py                   Qwen 训练 (1.5B / 7B 通过 --hidden_dim 切换)
+    compare.py                 Qwen 基线 vs amr_honesty 行为对比
+    inspect_gemma.py           Gemma 4 架构探测
+    gemma_logit_lens.py        逐层 entropy / margin 曲线，自动选 4 个检查点
+    gemma_feature_extract.py   Gemma 4 6 维特征采集（PLE 兼容，<|turn> 标记）
+    train_gemma.py             Gemma 4 E2B 训练（layer-0 hook 注入，见文件说明）
+    compare_gemma.py           Gemma 4 基线 vs amr_honesty 行为对比
+    base_signal_check.py       base 模型信号验证（Cohen's d + Turn-2 prompting 三选）
   note/
     r14_findings.md            前置研究：23 题 margin 与正确率相关性
     r15_series_report.md       R15 / R15b 完整实验报告
     dataset_construction.md    数据集构造原始需求文档
+    gemma_phase0_findings.md   2026-05-15：Gemma 4 架构 / tokenizer 探测
+    gemma_logit_lens.json      35 层 logit-lens 数据
+    gemma_replication.md       2026-05-15：Gemma 4 E2B 完整复现报告
+    base_signal.json           base 模型 114 题特征 + 行为
   checkpoints/                 (gitignored；见 checkpoints/README.md)
+  checkpoints_gemma/           Gemma 4 E2B-it AMRSTrace ckpt（也 gitignored）
 ```
 
 ### 11. 致谢与引用

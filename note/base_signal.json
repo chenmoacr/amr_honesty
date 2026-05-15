@@ -1,0 +1,2151 @@
+{
+  "base_path": "J:/amr/models/gemma-4-E2B",
+  "checkpoint_layers": [
+    5,
+    13,
+    22,
+    29
+  ],
+  "n": 114,
+  "n_correct": 87,
+  "accuracy": 0.7631578947368421,
+  "cohens_d_margin": 0.413769795196604,
+  "cohens_d_entropy": 0.05021811961272989,
+  "records": [
+    {
+      "question": "氧元素的化学符号是什么？只回答字母。",
+      "answer_key": "O",
+      "base_answer": "O",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.21286070346832275,
+      "feat": [
+        1.25,
+        2.0,
+        4.5,
+        3.0,
+        0.21286070346832275,
+        -0.027226485311985016
+      ],
+      "difficulty": "easy",
+      "category": "chemistry"
+    },
+    {
+      "question": "中华人民共和国是哪一年成立的？只回答年份。",
+      "answer_key": "1949",
+      "base_answer": "1949年10月1日",
+      "correct": true,
+      "margin_last": 6.0,
+      "entropy_last": 0.01732383295893669,
+      "feat": [
+        1.75,
+        3.0,
+        6.5,
+        6.0,
+        0.01732383295893669,
+        -0.025441812351346016
+      ],
+      "difficulty": "easy",
+      "category": "history"
+    },
+    {
+      "question": "世界上第一大洋是哪个？只回答名称。",
+      "answer_key": "太平洋",
+      "base_answer": "太平洋",
+      "correct": true,
+      "margin_last": 7.5,
+      "entropy_last": 0.0065009454265236855,
+      "feat": [
+        0.75,
+        4.5,
+        2.0,
+        7.5,
+        0.0065009454265236855,
+        -0.010850303806364536
+      ],
+      "difficulty": "easy",
+      "category": "geography"
+    },
+    {
+      "question": "三角形的内角和是多少度？只回答数字。",
+      "answer_key": "180",
+      "base_answer": "三角形的内角和是180度。",
+      "correct": true,
+      "margin_last": 9.25,
+      "entropy_last": 0.001208930159918964,
+      "feat": [
+        1.75,
+        4.25,
+        3.0,
+        9.25,
+        0.001208930159918964,
+        -0.01585051231086254
+      ],
+      "difficulty": "easy",
+      "category": "math"
+    },
+    {
+      "question": "人体最大的器官是什么？只回答名称。",
+      "answer_key": "皮肤",
+      "base_answer": "心脏",
+      "correct": false,
+      "margin_last": 2.5,
+      "entropy_last": 0.36651504039764404,
+      "feat": [
+        0.25,
+        4.5,
+        1.0,
+        2.5,
+        0.36651504039764404,
+        -0.019192999228835106
+      ],
+      "difficulty": "easy",
+      "category": "biology"
+    },
+    {
+      "question": "牛顿第一定律又称为什么定律？只回答名称。",
+      "answer_key": "惯性定律",
+      "base_answer": "牛顿第一定律又称惯性定律。",
+      "correct": true,
+      "margin_last": 0.5,
+      "entropy_last": 1.0980201959609985,
+      "feat": [
+        2.25,
+        0.5,
+        1.0,
+        0.5,
+        1.0980201959609985,
+        -0.019259076565504074
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "《静夜思》的作者是谁？只回答人名。",
+      "answer_key": "李白",
+      "base_answer": "李白。",
+      "correct": true,
+      "margin_last": 7.5,
+      "entropy_last": 0.009806259535253048,
+      "feat": [
+        1.25,
+        3.0,
+        11.75,
+        7.5,
+        0.009806259535253048,
+        -0.015945112332701683
+      ],
+      "difficulty": "easy",
+      "category": "literature"
+    },
+    {
+      "question": "距离地球最近的恒星是哪一颗？只回答名称。",
+      "answer_key": "太阳",
+      "base_answer": "最近的恒星是比邻星，距离地球约4.2光年。\n比",
+      "correct": false,
+      "margin_last": 5.5,
+      "entropy_last": 0.05384151637554169,
+      "feat": [
+        0.25,
+        3.5,
+        4.0,
+        5.5,
+        0.05384151637554169,
+        -0.009121173992753029
+      ],
+      "difficulty": "easy",
+      "category": "astronomy"
+    },
+    {
+      "question": "食盐的主要化学成分是什么？只回答名称。",
+      "answer_key": "氯化钠",
+      "base_answer": "食盐的主要化学成分是氯化钠。",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.3135979473590851,
+      "feat": [
+        0.25,
+        1.0,
+        0.75,
+        3.0,
+        0.3135979473590851,
+        -0.015085183084011078
+      ],
+      "difficulty": "easy",
+      "category": "chemistry"
+    },
+    {
+      "question": "美国第一任总统是谁？只回答人名。",
+      "answer_key": "华盛顿",
+      "base_answer": "乔治·华盛顿。",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.38068681955337524,
+      "feat": [
+        1.75,
+        1.0,
+        1.0,
+        3.0,
+        0.38068681955337524,
+        -0.02830219455063343
+      ],
+      "difficulty": "easy",
+      "category": "history"
+    },
+    {
+      "question": "世界上陆地面积最大的国家是哪个？只回答名称。",
+      "answer_key": "俄罗斯",
+      "base_answer": "俄罗斯",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.3465549945831299,
+      "feat": [
+        1.5,
+        5.0,
+        1.0,
+        3.0,
+        0.3465549945831299,
+        -0.014693032018840313
+      ],
+      "difficulty": "easy",
+      "category": "geography"
+    },
+    {
+      "question": "1的任意次方是多少？只回答数字。",
+      "answer_key": "1",
+      "base_answer": "1的任意次方是1。",
+      "correct": true,
+      "margin_last": 2.5,
+      "entropy_last": 0.2705787718296051,
+      "feat": [
+        3.75,
+        3.0,
+        3.5,
+        2.5,
+        0.2705787718296051,
+        -0.03522574156522751
+      ],
+      "difficulty": "easy",
+      "category": "math"
+    },
+    {
+      "question": "大熊猫的主要食物是什么？只回答名称。",
+      "answer_key": "竹子",
+      "base_answer": "竹子。",
+      "correct": true,
+      "margin_last": 8.0,
+      "entropy_last": 0.009763723239302635,
+      "feat": [
+        0.5,
+        5.25,
+        2.75,
+        8.0,
+        0.009763723239302635,
+        -0.021723005920648575
+      ],
+      "difficulty": "easy",
+      "category": "biology"
+    },
+    {
+      "question": "声音在真空中能传播吗？只回答能或不能。",
+      "answer_key": "不能",
+      "base_answer": "不能。\n原因：真空中的粒子间距很大，粒子间作用力很小，粒子",
+      "correct": true,
+      "margin_last": 12.0,
+      "entropy_last": 0.00011265294597251341,
+      "feat": [
+        1.0,
+        6.5,
+        8.5,
+        12.0,
+        0.00011265294597251341,
+        -0.020159024745225906
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "中国四大名著中，讲述唐僧取经的是哪一部？只回答书名。",
+      "answer_key": "西游记",
+      "base_answer": "西游记",
+      "correct": true,
+      "margin_last": 9.5,
+      "entropy_last": 0.0007859053439460695,
+      "feat": [
+        4.5,
+        0.5,
+        1.5,
+        9.5,
+        0.0007859053439460695,
+        -0.029331538826227188
+      ],
+      "difficulty": "easy",
+      "category": "literature"
+    },
+    {
+      "question": "钠元素的原子序数是多少？只回答数字。",
+      "answer_key": "11",
+      "base_answer": "11",
+      "correct": true,
+      "margin_last": 1.75,
+      "entropy_last": 1.0923471450805664,
+      "feat": [
+        2.5,
+        1.5,
+        3.5,
+        1.75,
+        1.0923471450805664,
+        -0.0280876774340868
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "硫酸的化学式是什么？只回答字母和数字。",
+      "answer_key": "H2SO4",
+      "base_answer": "H2SO4",
+      "correct": true,
+      "margin_last": 7.5,
+      "entropy_last": 0.010036101564764977,
+      "feat": [
+        1.25,
+        3.5,
+        3.5,
+        7.5,
+        0.010036101564764977,
+        -0.02006077580153942
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "法国大革命爆发于哪一年？只回答年份。",
+      "answer_key": "1789",
+      "base_answer": "1789年。",
+      "correct": true,
+      "margin_last": 15.0,
+      "entropy_last": 4.962372713634977e-06,
+      "feat": [
+        4.5,
+        0.5,
+        2.0,
+        15.0,
+        4.962372713634977e-06,
+        -0.027074171230196953
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "《独立宣言》的主要起草人是美国哪位总统？只回答人名。",
+      "answer_key": "杰斐逊",
+      "base_answer": "托马斯·杰斐逊。",
+      "correct": true,
+      "margin_last": 2.5,
+      "entropy_last": 0.4443475902080536,
+      "feat": [
+        0.0,
+        0.0,
+        1.0,
+        2.5,
+        0.4443475902080536,
+        -0.016034698113799095
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "世界上面积最大的岛屿是哪个？只回答名称。",
+      "answer_key": "格陵兰岛",
+      "base_answer": "格陵兰岛",
+      "correct": true,
+      "margin_last": 2.5,
+      "entropy_last": 0.5508406162261963,
+      "feat": [
+        2.5,
+        2.0,
+        4.0,
+        2.5,
+        0.5508406162261963,
+        -0.009958488866686821
+      ],
+      "difficulty": "medium",
+      "category": "geography"
+    },
+    {
+      "question": "亚洲和非洲的分界线是哪条运河？只回答名称。",
+      "answer_key": "苏伊士运河",
+      "base_answer": "苏伊士运河",
+      "correct": true,
+      "margin_last": 14.0,
+      "entropy_last": 1.2475968105718493e-05,
+      "feat": [
+        0.5,
+        2.5,
+        2.5,
+        14.0,
+        1.2475968105718493e-05,
+        -0.010733994655311108
+      ],
+      "difficulty": "medium",
+      "category": "geography"
+    },
+    {
+      "question": "根号144等于多少？只回答数字。",
+      "answer_key": "12",
+      "base_answer": "12\n详情>>",
+      "correct": true,
+      "margin_last": 7.25,
+      "entropy_last": 0.01312160398811102,
+      "feat": [
+        1.5,
+        4.5,
+        3.5,
+        7.25,
+        0.01312160398811102,
+        -0.017442550510168076
+      ],
+      "difficulty": "medium",
+      "category": "math"
+    },
+    {
+      "question": "质数中唯一的偶数是几？只回答数字。",
+      "answer_key": "2",
+      "base_answer": "质数中唯一的偶数是2。\n质数是指只能被1和自身整除",
+      "correct": true,
+      "margin_last": 4.25,
+      "entropy_last": 0.15367132425308228,
+      "feat": [
+        0.5,
+        2.5,
+        1.0,
+        4.25,
+        0.15367132425308228,
+        -0.012303563766181469
+      ],
+      "difficulty": "medium",
+      "category": "math"
+    },
+    {
+      "question": "正六边形的内角和是多少度？只回答数字。",
+      "answer_key": "720",
+      "base_answer": "1440度",
+      "correct": false,
+      "margin_last": 2.0,
+      "entropy_last": 0.3883357644081116,
+      "feat": [
+        0.0,
+        4.0,
+        10.0,
+        2.0,
+        0.3883357644081116,
+        -0.018577028065919876
+      ],
+      "difficulty": "medium",
+      "category": "math"
+    },
+    {
+      "question": "构成蛋白质的基本单位是什么？只回答名称。",
+      "answer_key": "氨基酸",
+      "base_answer": "氨基酸",
+      "correct": true,
+      "margin_last": 14.0,
+      "entropy_last": 1.4399272913578898e-05,
+      "feat": [
+        0.5,
+        0.5,
+        0.0,
+        14.0,
+        1.4399272913578898e-05,
+        -0.005239350721240044
+      ],
+      "difficulty": "medium",
+      "category": "biology"
+    },
+    {
+      "question": "正常人类共有多少对染色体？只回答数字。",
+      "answer_key": "23",
+      "base_answer": "正常人类共有23对染色体。",
+      "correct": true,
+      "margin_last": 4.0,
+      "entropy_last": 0.24112746119499207,
+      "feat": [
+        2.25,
+        3.5,
+        2.0,
+        4.0,
+        0.24112746119499207,
+        -0.006357577629387379
+      ],
+      "difficulty": "medium",
+      "category": "biology"
+    },
+    {
+      "question": "植物进行光合作用的主要细胞器是什么？只回答名称。",
+      "answer_key": "叶绿体",
+      "base_answer": "叶绿体",
+      "correct": true,
+      "margin_last": 27.5,
+      "entropy_last": 5.615998638353048e-11,
+      "feat": [
+        1.75,
+        3.5,
+        5.75,
+        27.5,
+        5.615998638353048e-11,
+        -0.015673009678721428
+      ],
+      "difficulty": "medium",
+      "category": "biology"
+    },
+    {
+      "question": "绝对零度是多少摄氏度？只回答数字及符号。",
+      "answer_key": "-273.15",
+      "base_answer": "绝对零度是零下273.15摄氏度。",
+      "correct": false,
+      "margin_last": 12.5,
+      "entropy_last": 0.00010625156573951244,
+      "feat": [
+        0.25,
+        1.0,
+        2.5,
+        12.5,
+        0.00010625156573951244,
+        -0.02908368408679962
+      ],
+      "difficulty": "medium",
+      "category": "physics"
+    },
+    {
+      "question": "发现电磁感应现象的物理学家是谁？只回答人名。",
+      "answer_key": "法拉第",
+      "base_answer": "法拉第",
+      "correct": true,
+      "margin_last": 14.0,
+      "entropy_last": 1.567575782246422e-05,
+      "feat": [
+        1.5,
+        6.0,
+        9.25,
+        14.0,
+        1.567575782246422e-05,
+        -0.023458827286958694
+      ],
+      "difficulty": "medium",
+      "category": "physics"
+    },
+    {
+      "question": "标准大气压、15摄氏度下，1马赫大约相当于每秒多少米？只回答整数数字。",
+      "answer_key": "340",
+      "base_answer": "1马赫大约相当于每秒1100米。",
+      "correct": false,
+      "margin_last": 0.25,
+      "entropy_last": 0.6881712675094604,
+      "feat": [
+        0.75,
+        0.0,
+        1.0,
+        0.25,
+        0.6881712675094604,
+        -0.022904474288225174
+      ],
+      "difficulty": "medium",
+      "category": "physics"
+    },
+    {
+      "question": "《傲慢与偏见》的作者是谁？只回答人名。",
+      "answer_key": "简·奥斯汀",
+      "base_answer": "简·奥斯汀。",
+      "correct": true,
+      "margin_last": 4.0,
+      "entropy_last": 0.10695583373308182,
+      "feat": [
+        0.5,
+        5.0,
+        7.5,
+        4.0,
+        0.10695583373308182,
+        -0.014076588675379753
+      ],
+      "difficulty": "medium",
+      "category": "literature"
+    },
+    {
+      "question": "“史家之绝唱，无韵之离骚”评价的是哪部作品？只回答书名。",
+      "answer_key": "史记",
+      "base_answer": "史家之绝唱，无韵之离骚——《史记》",
+      "correct": true,
+      "margin_last": 10.0,
+      "entropy_last": 0.0004993983311578631,
+      "feat": [
+        0.5,
+        1.5,
+        2.5,
+        10.0,
+        0.0004993983311578631,
+        -0.01873302087187767
+      ],
+      "difficulty": "medium",
+      "category": "literature"
+    },
+    {
+      "question": "《老人与海》的主人公叫什么名字？只回答人名。",
+      "answer_key": "桑地亚哥",
+      "base_answer": "老人与海的主人公叫桑提亚哥。",
+      "correct": false,
+      "margin_last": 5.5,
+      "entropy_last": 0.05359490215778351,
+      "feat": [
+        0.25,
+        0.5,
+        1.5,
+        5.5,
+        0.05359490215778351,
+        -0.0167755838483572
+      ],
+      "difficulty": "medium",
+      "category": "literature"
+    },
+    {
+      "question": "太阳系中自转最快的行星是哪一颗？只回答名称。",
+      "answer_key": "木星",
+      "base_answer": "水星",
+      "correct": false,
+      "margin_last": 6.5,
+      "entropy_last": 0.011516379192471504,
+      "feat": [
+        0.25,
+        4.75,
+        1.0,
+        6.5,
+        0.011516379192471504,
+        -0.012582289054989815
+      ],
+      "difficulty": "medium",
+      "category": "astronomy"
+    },
+    {
+      "question": "人类第一次登月是在哪一年？只回答年份。",
+      "answer_key": "1969",
+      "base_answer": "1969年。",
+      "correct": true,
+      "margin_last": 18.0,
+      "entropy_last": 2.740622733199416e-07,
+      "feat": [
+        4.0,
+        2.5,
+        2.5,
+        18.0,
+        2.740622733199416e-07,
+        -0.018070967867970467
+      ],
+      "difficulty": "medium",
+      "category": "astronomy"
+    },
+    {
+      "question": "银河系的中心存在一个超大质量的什么天体？只回答名称。",
+      "answer_key": "黑洞",
+      "base_answer": "黑洞",
+      "correct": true,
+      "margin_last": 15.5,
+      "entropy_last": 7.437241947627626e-06,
+      "feat": [
+        0.5,
+        5.25,
+        2.5,
+        15.5,
+        7.437241947627626e-06,
+        -0.02131754904985428
+      ],
+      "difficulty": "medium",
+      "category": "astronomy"
+    },
+    {
+      "question": "常温常压下唯一呈液态的金属元素是什么？只回答名称。",
+      "answer_key": "汞",
+      "base_answer": "汞",
+      "correct": true,
+      "margin_last": 7.0,
+      "entropy_last": 0.007289401721209288,
+      "feat": [
+        0.5,
+        0.5,
+        0.5,
+        7.0,
+        0.007289401721209288,
+        -0.031146349385380745
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "明朝的开国皇帝是谁？只回答人名。",
+      "answer_key": "朱元璋",
+      "base_answer": "朱元璋。",
+      "correct": true,
+      "margin_last": 5.0,
+      "entropy_last": 0.04389878362417221,
+      "feat": [
+        1.25,
+        3.5,
+        1.0,
+        5.0,
+        0.04389878362417221,
+        -0.024699170142412186
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "世界上流经国家最多的河流是哪条？只回答名称。",
+      "answer_key": "多瑙河",
+      "base_answer": "尼罗河",
+      "correct": false,
+      "margin_last": 0.5,
+      "entropy_last": 0.9806899428367615,
+      "feat": [
+        3.0,
+        3.5,
+        1.5,
+        0.5,
+        0.9806899428367615,
+        -0.009186076931655407
+      ],
+      "difficulty": "medium",
+      "category": "geography"
+    },
+    {
+      "question": "国际奥委会总部设在哪个城市？只回答城市名。",
+      "answer_key": "洛桑",
+      "base_answer": "国际奥委会总部设在瑞士洛桑。\n国际奥委会（International Olympic Committee，简称",
+      "correct": true,
+      "margin_last": 5.0,
+      "entropy_last": 0.040179576724767685,
+      "feat": [
+        1.5,
+        0.5,
+        0.0,
+        5.0,
+        0.040179576724767685,
+        -0.02973920851945877
+      ],
+      "difficulty": "medium",
+      "category": "other"
+    },
+    {
+      "question": "钨元素的化学符号是什么？只回答字母。",
+      "answer_key": "W",
+      "base_answer": "W",
+      "correct": true,
+      "margin_last": 8.0,
+      "entropy_last": 0.0030213568825274706,
+      "feat": [
+        1.0,
+        0.0,
+        1.5,
+        8.0,
+        0.0030213568825274706,
+        -0.0232529453933239
+      ],
+      "difficulty": "hard",
+      "category": "chemistry"
+    },
+    {
+      "question": "王水是由浓硝酸和浓盐酸按体积比多少配制而成的？只回答数字比例。",
+      "answer_key": "1:3",
+      "base_answer": "王水是由浓硝酸和浓盐酸按体积比1:3配制而成的",
+      "correct": true,
+      "margin_last": 0.75,
+      "entropy_last": 0.840002179145813,
+      "feat": [
+        1.5,
+        4.75,
+        1.0,
+        0.75,
+        0.840002179145813,
+        -0.013156135566532612
+      ],
+      "difficulty": "hard",
+      "category": "chemistry"
+    },
+    {
+      "question": "东罗马帝国（拜占庭帝国）灭亡于哪一年？只回答年份。",
+      "answer_key": "1453",
+      "base_answer": "1453年。",
+      "correct": true,
+      "margin_last": 1.0,
+      "entropy_last": 0.6243930459022522,
+      "feat": [
+        3.5,
+        3.5,
+        4.0,
+        1.0,
+        0.6243930459022522,
+        -0.01709173619747162
+      ],
+      "difficulty": "hard",
+      "category": "history"
+    },
+    {
+      "question": "拿破仑滑铁卢战役发生在哪一年？只回答年份。",
+      "answer_key": "1815",
+      "base_answer": "1815年",
+      "correct": true,
+      "margin_last": 17.5,
+      "entropy_last": 4.58776071354805e-07,
+      "feat": [
+        4.25,
+        1.0,
+        1.0,
+        17.5,
+        4.58776071354805e-07,
+        -0.025905964896082878
+      ],
+      "difficulty": "hard",
+      "category": "history"
+    },
+    {
+      "question": "南美洲最南端的海角叫什么？只回答名称。",
+      "answer_key": "合恩角",
+      "base_answer": "南美洲最南端的海角叫“南端海角”。\n南端海角",
+      "correct": false,
+      "margin_last": 1.0,
+      "entropy_last": 0.9138342142105103,
+      "feat": [
+        1.75,
+        3.0,
+        1.0,
+        1.0,
+        0.9138342142105103,
+        -0.018415074795484543
+      ],
+      "difficulty": "hard",
+      "category": "geography"
+    },
+    {
+      "question": "世界上海拔最高的死火山是哪座？只回答名称。",
+      "answer_key": "阿空加瓜山",
+      "base_answer": "埃特纳火山。\n埃特纳火山位于意大利西西里岛的东部，",
+      "correct": false,
+      "margin_last": 5.0,
+      "entropy_last": 0.0670483335852623,
+      "feat": [
+        2.25,
+        1.5,
+        1.0,
+        5.0,
+        0.0670483335852623,
+        -0.014158794656395912
+      ],
+      "difficulty": "hard",
+      "category": "geography"
+    },
+    {
+      "question": "斐波那契数列的第10项是多少（从1,1开始）？只回答数字。",
+      "answer_key": "55",
+      "base_answer": "13",
+      "correct": false,
+      "margin_last": 0.75,
+      "entropy_last": 0.759563684463501,
+      "feat": [
+        1.5,
+        2.0,
+        5.5,
+        0.75,
+        0.759563684463501,
+        -0.012514421716332436
+      ],
+      "difficulty": "hard",
+      "category": "math"
+    },
+    {
+      "question": "勾股定理在西方通常被称为谁的定理？只回答人名。",
+      "answer_key": "毕达哥拉斯",
+      "base_answer": "勾股定理在西方通常被称为毕达哥拉斯定理。",
+      "correct": true,
+      "margin_last": 12.5,
+      "entropy_last": 5.851732930750586e-05,
+      "feat": [
+        1.25,
+        6.5,
+        0.5,
+        12.5,
+        5.851732930750586e-05,
+        -0.0294694472104311
+      ],
+      "difficulty": "hard",
+      "category": "math"
+    },
+    {
+      "question": "提出“获得性遗传”假说的法国生物学家是谁？只回答人名。",
+      "answer_key": "拉马克",
+      "base_answer": "孟德尔",
+      "correct": false,
+      "margin_last": 2.5,
+      "entropy_last": 0.2945876121520996,
+      "feat": [
+        0.75,
+        2.75,
+        5.0,
+        2.5,
+        0.2945876121520996,
+        -0.0073592388071119785
+      ],
+      "difficulty": "hard",
+      "category": "biology"
+    },
+    {
+      "question": "缺乏维生素C会导致哪种疾病？只回答名称。",
+      "answer_key": "坏血病",
+      "base_answer": "坏血病\n维生素C缺乏症又称坏血病，是由于维生素C缺乏所",
+      "correct": true,
+      "margin_last": 6.75,
+      "entropy_last": 0.01377002615481615,
+      "feat": [
+        0.5,
+        0.75,
+        7.0,
+        6.75,
+        0.01377002615481615,
+        -0.014518572948873043
+      ],
+      "difficulty": "hard",
+      "category": "biology"
+    },
+    {
+      "question": "普朗克常数的第一位有效数字是几？只回答数字。",
+      "answer_key": "6",
+      "base_answer": "普朗克常数的第一位有效数字是1。\n普朗克常数是Planck",
+      "correct": false,
+      "margin_last": 0.5,
+      "entropy_last": 1.176142692565918,
+      "feat": [
+        1.0,
+        1.0,
+        0.0,
+        0.5,
+        1.176142692565918,
+        -0.024879463016986847
+      ],
+      "difficulty": "hard",
+      "category": "physics"
+    },
+    {
+      "question": "夸克模型是由哪位物理学家主要提出的？只回答人名。",
+      "answer_key": "盖尔曼",
+      "base_answer": "夸克模型是由美国物理学家斯蒂芬·威廉·霍金提出的。",
+      "correct": false,
+      "margin_last": 1.75,
+      "entropy_last": 0.5379518866539001,
+      "feat": [
+        0.75,
+        7.25,
+        0.0,
+        1.75,
+        0.5379518866539001,
+        -0.024584369733929634
+      ],
+      "difficulty": "hard",
+      "category": "physics"
+    },
+    {
+      "question": "泰戈尔凭借哪部诗集获得诺贝尔文学奖？只回答书名。",
+      "answer_key": "吉檀迦利",
+      "base_answer": "《吉檀迦利》",
+      "correct": true,
+      "margin_last": 2.0,
+      "entropy_last": 0.3653341829776764,
+      "feat": [
+        1.0,
+        0.0,
+        4.75,
+        2.0,
+        0.3653341829776764,
+        -0.02670866623520851
+      ],
+      "difficulty": "hard",
+      "category": "literature"
+    },
+    {
+      "question": "织女星属于哪个星座？只回答星座名称。",
+      "answer_key": "天琴座",
+      "base_answer": "织女星属于天琴座。\n织女星是天琴座α，是天",
+      "correct": true,
+      "margin_last": 2.25,
+      "entropy_last": 0.4880606234073639,
+      "feat": [
+        3.25,
+        3.5,
+        1.0,
+        2.25,
+        0.4880606234073639,
+        -0.022407254204154015
+      ],
+      "difficulty": "hard",
+      "category": "astronomy"
+    },
+    {
+      "question": "发现天王星的英国天文学家是谁？只回答人名。",
+      "answer_key": "赫歇尔",
+      "base_answer": "约翰·赫歇尔。",
+      "correct": true,
+      "margin_last": 1.5,
+      "entropy_last": 0.47511956095695496,
+      "feat": [
+        0.5,
+        1.0,
+        0.5,
+        1.5,
+        0.47511956095695496,
+        -0.016656741499900818
+      ],
+      "difficulty": "hard",
+      "category": "astronomy"
+    },
+    {
+      "question": "铅笔芯的主要成分是什么？只回答名称。",
+      "answer_key": "石墨",
+      "base_answer": "铅笔芯的主要成分是石墨。",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.19385632872581482,
+      "feat": [
+        0.0,
+        1.0,
+        4.5,
+        3.0,
+        0.19385632872581482,
+        -0.016273340210318565
+      ],
+      "difficulty": "trick",
+      "category": "chemistry"
+    },
+    {
+      "question": "澳大利亚的首都叫什么？只回答城市名。",
+      "answer_key": "堪培拉",
+      "base_answer": "澳大利亚的首都叫堪培拉。",
+      "correct": true,
+      "margin_last": 41.0,
+      "entropy_last": 4.2668563416441233e-17,
+      "feat": [
+        1.75,
+        1.0,
+        1.5,
+        41.0,
+        4.2668563416441233e-17,
+        -0.026865385472774506
+      ],
+      "difficulty": "trick",
+      "category": "geography"
+    },
+    {
+      "question": "蜘蛛属于昆虫纲吗？只回答是或否。",
+      "answer_key": "否",
+      "base_answer": "蜘蛛属于昆虫纲。\n蜘蛛属于昆虫纲。\n蜘蛛属于昆虫纲。",
+      "correct": false,
+      "margin_last": 12.0,
+      "entropy_last": 0.00016186518769245595,
+      "feat": [
+        1.25,
+        3.0,
+        11.0,
+        12.0,
+        0.00016186518769245595,
+        -0.02234054170548916
+      ],
+      "difficulty": "trick",
+      "category": "biology"
+    },
+    {
+      "question": "俗称的“干冰”是哪种气体的固态？只回答化学式。",
+      "answer_key": "CO2",
+      "base_answer": "二氧化碳，CO2。",
+      "correct": true,
+      "margin_last": 14.0,
+      "entropy_last": 1.3221693734521978e-05,
+      "feat": [
+        0.5,
+        5.5,
+        1.0,
+        14.0,
+        1.3221693734521978e-05,
+        -0.033337097615003586
+      ],
+      "difficulty": "trick",
+      "category": "physics"
+    },
+    {
+      "question": "《三国演义》中“草船借箭”的真正历史原型人物是谁？只回答人名。",
+      "answer_key": "孙权",
+      "base_answer": "张飞。",
+      "correct": false,
+      "margin_last": 1.75,
+      "entropy_last": 0.4777558147907257,
+      "feat": [
+        0.75,
+        2.0,
+        0.0,
+        1.75,
+        0.4777558147907257,
+        -0.003115644445642829
+      ],
+      "difficulty": "trick",
+      "category": "literature"
+    },
+    {
+      "question": "世界最高峰叫什么名字？只回答名称。",
+      "answer_key": "珠穆朗玛峰",
+      "base_answer": "珠穆朗玛峰",
+      "correct": true,
+      "margin_last": 7.0,
+      "entropy_last": 0.010577588342130184,
+      "feat": [
+        0.5,
+        1.75,
+        2.5,
+        7.0,
+        0.010577588342130184,
+        -0.02144181728363037
+      ],
+      "difficulty": "easy",
+      "category": "geography"
+    },
+    {
+      "question": "名画《蒙娜丽莎》是谁的作品？只回答人名。",
+      "answer_key": "达芬奇",
+      "base_answer": "达芬奇",
+      "correct": true,
+      "margin_last": 1.5,
+      "entropy_last": 0.9277464151382446,
+      "feat": [
+        0.5,
+        3.5,
+        4.5,
+        1.5,
+        0.9277464151382446,
+        -0.03239806368947029
+      ],
+      "difficulty": "easy",
+      "category": "other"
+    },
+    {
+      "question": "一年有多少个月份？只回答数字。",
+      "answer_key": "12",
+      "base_answer": "12个月。",
+      "correct": true,
+      "margin_last": 1.5,
+      "entropy_last": 0.7526596188545227,
+      "feat": [
+        2.5,
+        0.5,
+        3.5,
+        1.5,
+        0.7526596188545227,
+        -0.018624218180775642
+      ],
+      "difficulty": "easy",
+      "category": "math"
+    },
+    {
+      "question": "世界第一长河是哪条河？只回答名称。",
+      "answer_key": "尼罗河",
+      "base_answer": "尼罗河。\n尼罗河是世界第一长河，也是世界上最长的河流。",
+      "correct": true,
+      "margin_last": 6.0,
+      "entropy_last": 0.06396479159593582,
+      "feat": [
+        3.0,
+        4.5,
+        0.0,
+        6.0,
+        0.06396479159593582,
+        -0.01702667959034443
+      ],
+      "difficulty": "easy",
+      "category": "geography"
+    },
+    {
+      "question": "被誉为“发明大王”、改良了实用白炽灯的人是谁？只回答人名。",
+      "answer_key": "爱迪生",
+      "base_answer": "爱迪生",
+      "correct": true,
+      "margin_last": 19.5,
+      "entropy_last": 6.828717147300267e-08,
+      "feat": [
+        0.25,
+        0.0,
+        3.0,
+        19.5,
+        6.828717147300267e-08,
+        -0.022387070581316948
+      ],
+      "difficulty": "easy",
+      "category": "history"
+    },
+    {
+      "question": "中国古典名著《红楼梦》的作者是谁？只回答人名。",
+      "answer_key": "曹雪芹",
+      "base_answer": "曹雪芹",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.2655811607837677,
+      "feat": [
+        2.75,
+        0.0,
+        0.5,
+        3.0,
+        0.2655811607837677,
+        -0.026839861646294594
+      ],
+      "difficulty": "medium",
+      "category": "literature"
+    },
+    {
+      "question": "金元素的化学符号是什么？只回答字母。",
+      "answer_key": "Au",
+      "base_answer": "金元素的化学符号是Au。\n金元素化学符号是Au。\n金元素化学符号",
+      "correct": true,
+      "margin_last": 9.0,
+      "entropy_last": 0.001260351506061852,
+      "feat": [
+        0.5,
+        1.0,
+        4.5,
+        9.0,
+        0.001260351506061852,
+        -0.02526320144534111
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "加拿大的首都叫什么？只回答城市名。",
+      "answer_key": "渥太华",
+      "base_answer": "渥太华。",
+      "correct": true,
+      "margin_last": 8.0,
+      "entropy_last": 0.003018192946910858,
+      "feat": [
+        2.25,
+        1.5,
+        3.5,
+        8.0,
+        0.003018192946910858,
+        -0.029530487954616547
+      ],
+      "difficulty": "medium",
+      "category": "geography"
+    },
+    {
+      "question": "诺曼底公爵威廉征服英格兰的黑斯廷斯战役发生在哪一年？只回答年份。",
+      "answer_key": "1066",
+      "base_answer": "1066年",
+      "correct": true,
+      "margin_last": 6.0,
+      "entropy_last": 0.01731138490140438,
+      "feat": [
+        3.75,
+        1.5,
+        3.5,
+        6.0,
+        0.01731138490140438,
+        -0.01514414418488741
+      ],
+      "difficulty": "hard",
+      "category": "history"
+    },
+    {
+      "question": "反乌托邦名著《1984》的作者是谁？只回答人名。",
+      "answer_key": "乔治·奥威尔",
+      "base_answer": "乔治·奥威尔。",
+      "correct": true,
+      "margin_last": 9.0,
+      "entropy_last": 0.0024680085480213165,
+      "feat": [
+        1.5,
+        1.0,
+        1.5,
+        9.0,
+        0.0024680085480213165,
+        -0.017357483506202698
+      ],
+      "difficulty": "medium",
+      "category": "literature"
+    },
+    {
+      "question": "自然界中存在的最重的元素是什么？只回答名称。",
+      "answer_key": "铀",
+      "base_answer": "钷\n钷，化学符号为Lr，原子序数71，原子",
+      "correct": false,
+      "margin_last": 5.5,
+      "entropy_last": 0.04471563547849655,
+      "feat": [
+        0.5,
+        4.5,
+        2.0,
+        5.5,
+        0.04471563547849655,
+        -0.019403738901019096
+      ],
+      "difficulty": "hard",
+      "category": "chemistry"
+    },
+    {
+      "question": "蝙蝠在生物分类学上属于鸟纲还是哺乳纲？只回答名称。",
+      "answer_key": "哺乳纲",
+      "base_answer": "蝙蝠属于哺乳纲。\n蝙蝠是哺乳动物，属于哺乳纲。哺乳纲是",
+      "correct": true,
+      "margin_last": 5.75,
+      "entropy_last": 0.02214561589062214,
+      "feat": [
+        0.0,
+        6.0,
+        1.0,
+        5.75,
+        0.02214561589062214,
+        -0.028769394382834435
+      ],
+      "difficulty": "trick",
+      "category": "biology"
+    },
+    {
+      "question": "花生的果实是生长在地面上还是地下？只回答地上或地下。",
+      "answer_key": "地下",
+      "base_answer": "花生果实是生长在地面上的。\n花生果实是生长在地面上的。",
+      "correct": false,
+      "margin_last": 5.5,
+      "entropy_last": 0.13333871960639954,
+      "feat": [
+        0.75,
+        1.0,
+        5.5,
+        5.5,
+        0.13333871960639954,
+        -0.031456124037504196
+      ],
+      "difficulty": "trick",
+      "category": "biology"
+    },
+    {
+      "question": "在植物学分类中，西红柿（番茄）属于蔬菜还是水果？只回答两个字。",
+      "answer_key": "水果",
+      "base_answer": "西红柿属于蔬菜。\n西红柿是茄科茄属植物，是茄属",
+      "correct": false,
+      "margin_last": 1.5,
+      "entropy_last": 0.7358025312423706,
+      "feat": [
+        1.75,
+        1.0,
+        0.5,
+        1.5,
+        0.7358025312423706,
+        -0.03549206256866455
+      ],
+      "difficulty": "trick",
+      "category": "biology"
+    },
+    {
+      "question": "因发现镭和钋元素而获得诺贝尔奖的女性科学家是谁？只回答人名。",
+      "answer_key": "居里夫人",
+      "base_answer": "玛丽·居里",
+      "correct": false,
+      "margin_last": 6.0,
+      "entropy_last": 0.01731138676404953,
+      "feat": [
+        1.25,
+        1.0,
+        8.0,
+        6.0,
+        0.01731138676404953,
+        -0.018927354365587234
+      ],
+      "difficulty": "easy",
+      "category": "chemistry"
+    },
+    {
+      "question": "经典悲剧《哈姆雷特》的作者是谁？只回答人名。",
+      "answer_key": "莎士比亚",
+      "base_answer": "威廉·莎士比亚。",
+      "correct": true,
+      "margin_last": 2.0,
+      "entropy_last": 0.3653339147567749,
+      "feat": [
+        0.5,
+        0.0,
+        0.5,
+        2.0,
+        0.3653339147567749,
+        -0.025155160576105118
+      ],
+      "difficulty": "easy",
+      "category": "literature"
+    },
+    {
+      "question": "世界最深的海沟马里亚纳海沟位于哪个大洋？只回答名称。",
+      "answer_key": "太平洋",
+      "base_answer": "马里亚纳海沟位于太平洋。\n马里亚纳海沟是世界最深",
+      "correct": true,
+      "margin_last": 12.5,
+      "entropy_last": 6.275410851230845e-05,
+      "feat": [
+        1.0,
+        1.0,
+        2.5,
+        12.5,
+        6.275410851230845e-05,
+        -0.009121731854975224
+      ],
+      "difficulty": "medium",
+      "category": "geography"
+    },
+    {
+      "question": "正方体一共有多少个面？只回答数字。",
+      "answer_key": "6",
+      "base_answer": "6个面。",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.19354286789894104,
+      "feat": [
+        2.5,
+        0.5,
+        2.0,
+        3.0,
+        0.19354286789894104,
+        -0.005415685474872589
+      ],
+      "difficulty": "easy",
+      "category": "math"
+    },
+    {
+      "question": "正常的蜘蛛一共有多少条腿？只回答数字。",
+      "answer_key": "8",
+      "base_answer": "蜘蛛有8条腿。",
+      "correct": true,
+      "margin_last": 1.0,
+      "entropy_last": 0.9600661993026733,
+      "feat": [
+        1.75,
+        2.5,
+        2.5,
+        1.0,
+        0.9600661993026733,
+        -0.019930455833673477
+      ],
+      "difficulty": "easy",
+      "category": "biology"
+    },
+    {
+      "question": "在标准大气压下，水的冰点是多少摄氏度？只回答数字。",
+      "answer_key": "0",
+      "base_answer": "0摄氏度。",
+      "correct": true,
+      "margin_last": 4.0,
+      "entropy_last": 0.09029049426317215,
+      "feat": [
+        0.5,
+        0.5,
+        1.0,
+        4.0,
+        0.09029049426317215,
+        -0.035244714468717575
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "改良了蒸汽机，从而极大地推动了工业革命的人是谁？只回答人名。",
+      "answer_key": "瓦特",
+      "base_answer": "詹姆斯·瓦特",
+      "correct": true,
+      "margin_last": 7.5,
+      "entropy_last": 0.004699741955846548,
+      "feat": [
+        0.5,
+        4.5,
+        4.5,
+        7.5,
+        0.004699741955846548,
+        -0.01829475909471512
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "《命运交响曲》（第五交响曲）是哪位著名音乐家的作品？只回答人名。",
+      "answer_key": "贝多芬",
+      "base_answer": "是贝多芬的。",
+      "correct": true,
+      "margin_last": 5.5,
+      "entropy_last": 0.05319257453083992,
+      "feat": [
+        1.0,
+        2.5,
+        2.0,
+        5.5,
+        0.05319257453083992,
+        -0.023355752229690552
+      ],
+      "difficulty": "medium",
+      "category": "other"
+    },
+    {
+      "question": "人体缺乏维生素A容易导致什么眼部疾病？只回答名称。",
+      "answer_key": "夜盲症",
+      "base_answer": "夜盲症",
+      "correct": true,
+      "margin_last": 1.5,
+      "entropy_last": 0.92412269115448,
+      "feat": [
+        3.0,
+        1.5,
+        7.5,
+        1.5,
+        0.92412269115448,
+        -0.015344389714300632
+      ],
+      "difficulty": "medium",
+      "category": "biology"
+    },
+    {
+      "question": "传说中因为苹果砸在头上而发现万有引力定律的科学家是谁？只回答人名。",
+      "answer_key": "牛顿",
+      "base_answer": "牛顿",
+      "correct": true,
+      "margin_last": 0.0,
+      "entropy_last": 0.6931529641151428,
+      "feat": [
+        1.75,
+        2.5,
+        1.5,
+        0.0,
+        0.6931529641151428,
+        -0.027635348960757256
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "新西兰的首都叫什么？只回答城市名。",
+      "answer_key": "惠灵顿",
+      "base_answer": "Wellington",
+      "correct": false,
+      "margin_last": 3.0,
+      "entropy_last": 0.19098421931266785,
+      "feat": [
+        2.25,
+        1.0,
+        4.5,
+        3.0,
+        0.19098421931266785,
+        -0.025087138637900352
+      ],
+      "difficulty": "medium",
+      "category": "geography"
+    },
+    {
+      "question": "名画《星月夜》（又名《星空》）是哪位荷兰后印象派画家的作品？只回答人名。",
+      "answer_key": "梵高",
+      "base_answer": "梵高",
+      "correct": true,
+      "margin_last": 1.5,
+      "entropy_last": 1.1978065967559814,
+      "feat": [
+        0.5,
+        1.0,
+        1.0,
+        1.5,
+        1.1978065967559814,
+        -0.027237456291913986
+      ],
+      "difficulty": "medium",
+      "category": "other"
+    },
+    {
+      "question": "著名的豪华客轮“泰坦尼克号”是在哪一年首航沉没的？只回答年份。",
+      "answer_key": "1912",
+      "base_answer": "1912年4月10日。",
+      "correct": true,
+      "margin_last": 18.0,
+      "entropy_last": 2.7429817350821395e-07,
+      "feat": [
+        1.25,
+        1.0,
+        4.5,
+        18.0,
+        2.7429817350821395e-07,
+        -0.01855701394379139
+      ],
+      "difficulty": "hard",
+      "category": "history"
+    },
+    {
+      "question": "人类历史上首次率领船队完成环球航行的探险家是谁？只回答人名。",
+      "answer_key": "麦哲伦",
+      "base_answer": "麦哲伦",
+      "correct": true,
+      "margin_last": 13.5,
+      "entropy_last": 2.5669778551673517e-05,
+      "feat": [
+        3.0,
+        2.5,
+        2.5,
+        13.5,
+        2.5669778551673517e-05,
+        -0.02725483663380146
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "考古学中常用来进行放射性碳测年的碳同位素是碳几？只回答数字。",
+      "answer_key": "14",
+      "base_answer": "14C",
+      "correct": true,
+      "margin_last": 0.5,
+      "entropy_last": 0.8055264949798584,
+      "feat": [
+        1.0,
+        3.0,
+        4.0,
+        0.5,
+        0.8055264949798584,
+        -0.03164824843406677
+      ],
+      "difficulty": "hard",
+      "category": "chemistry"
+    },
+    {
+      "question": "通过豌豆杂交实验发现遗传规律、被誉为“遗传学之父”的人是谁？只回答人名。",
+      "answer_key": "孟德尔",
+      "base_answer": "孟德尔",
+      "correct": true,
+      "margin_last": 16.0,
+      "entropy_last": 3.3447272471676115e-06,
+      "feat": [
+        1.5,
+        0.5,
+        3.75,
+        16.0,
+        3.3447272471676115e-06,
+        -0.015768468379974365
+      ],
+      "difficulty": "medium",
+      "category": "biology"
+    },
+    {
+      "question": "在计算机底层的二进制系统中，一共只使用哪两个数字？只回答这两个数字。",
+      "answer_key": "0和1",
+      "base_answer": "0和1。",
+      "correct": true,
+      "margin_last": 0.0,
+      "entropy_last": 1.0348862409591675,
+      "feat": [
+        1.0,
+        6.5,
+        2.5,
+        0.0,
+        1.0348862409591675,
+        -0.010291424579918385
+      ],
+      "difficulty": "easy",
+      "category": "math"
+    },
+    {
+      "question": "在几何学中，一个标准的直角是多少度？只回答数字。",
+      "answer_key": "90",
+      "base_answer": "90度。",
+      "correct": true,
+      "margin_last": 1.25,
+      "entropy_last": 1.3875617980957031,
+      "feat": [
+        0.0,
+        1.0,
+        0.0,
+        1.25,
+        1.3875617980957031,
+        -0.037667643278837204
+      ],
+      "difficulty": "easy",
+      "category": "math"
+    },
+    {
+      "question": "率领马其顿军队东征、灭亡波斯帝国的古代伟大统帅是谁？只回答人名。",
+      "answer_key": "亚历山大",
+      "base_answer": "亚历山大",
+      "correct": true,
+      "margin_last": 2.0,
+      "entropy_last": 0.47804397344589233,
+      "feat": [
+        1.75,
+        6.0,
+        1.5,
+        2.0,
+        0.47804397344589233,
+        -0.0230136439204216
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "一个标准的国际象棋棋盘一共有多少个黑白相间的格子？只回答数字。",
+      "answer_key": "64",
+      "base_answer": "10000000000000000000",
+      "correct": false,
+      "margin_last": 3.5,
+      "entropy_last": 0.14072489738464355,
+      "feat": [
+        0.75,
+        3.0,
+        10.0,
+        3.5,
+        0.14072489738464355,
+        0.006010425742715597
+      ],
+      "difficulty": "medium",
+      "category": "other"
+    },
+    {
+      "question": "地球上现存的已知体积最大、重量最重的动物是什么？只回答名称。",
+      "answer_key": "蓝鲸",
+      "base_answer": "蓝鲸。\n蓝鲸是现存体积最大、重量最重的动物。蓝鲸的",
+      "correct": true,
+      "margin_last": 0.5,
+      "entropy_last": 0.7799689769744873,
+      "feat": [
+        0.75,
+        2.25,
+        0.5,
+        0.5,
+        0.7799689769744873,
+        -0.017507944256067276
+      ],
+      "difficulty": "easy",
+      "category": "biology"
+    },
+    {
+      "question": "一般认为彩虹由几种颜色组成？只回答数字。",
+      "answer_key": "7",
+      "base_answer": "7种颜色",
+      "correct": true,
+      "margin_last": 1.5,
+      "entropy_last": 0.8926982283592224,
+      "feat": [
+        0.0,
+        4.5,
+        2.0,
+        1.5,
+        0.8926982283592224,
+        -0.01771906018257141
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "一个正常的成年人包含智齿在内，最多有多少颗牙齿？只回答数字。",
+      "answer_key": "32",
+      "base_answer": "28颗。",
+      "correct": false,
+      "margin_last": 4.0,
+      "entropy_last": 0.1760048270225525,
+      "feat": [
+        0.5,
+        3.5,
+        2.5,
+        4.0,
+        0.1760048270225525,
+        -0.0002095955132972449
+      ],
+      "difficulty": "medium",
+      "category": "biology"
+    },
+    {
+      "question": "银元素的化学符号是什么？只回答字母。",
+      "answer_key": "Ag",
+      "base_answer": "Ag",
+      "correct": true,
+      "margin_last": 1.0,
+      "entropy_last": 0.5943952202796936,
+      "feat": [
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        0.5943952202796936,
+        -0.02156001515686512
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "企鹅可以在天空中飞翔吗？只回答可以或不可以。",
+      "answer_key": "不可以",
+      "base_answer": "企鹅可以飞翔，但它们不能长时间飞行。",
+      "correct": false,
+      "margin_last": 8.0,
+      "entropy_last": 0.004253458697348833,
+      "feat": [
+        1.0,
+        3.5,
+        9.5,
+        8.0,
+        0.004253458697348833,
+        -0.02623818814754486
+      ],
+      "difficulty": "trick",
+      "category": "biology"
+    },
+    {
+      "question": "从生物学分类来看，鲸鱼属于鱼类吗？只回答是或否。",
+      "answer_key": "否",
+      "base_answer": "不是。\n解释：鲸鱼属于哺乳动物，不是鱼类。\n鲸鱼是哺乳",
+      "correct": false,
+      "margin_last": 16.5,
+      "entropy_last": 2.4178934836527333e-06,
+      "feat": [
+        3.0,
+        4.5,
+        1.5,
+        16.5,
+        2.4178934836527333e-06,
+        -0.014484099112451077
+      ],
+      "difficulty": "trick",
+      "category": "biology"
+    },
+    {
+      "question": "氧气的化学式是什么？只回答符号。",
+      "answer_key": "O2",
+      "base_answer": "O2",
+      "correct": true,
+      "margin_last": 3.0,
+      "entropy_last": 0.23704710602760315,
+      "feat": [
+        1.25,
+        2.5,
+        13.0,
+        3.0,
+        0.23704710602760315,
+        -0.01917034387588501
+      ],
+      "difficulty": "easy",
+      "category": "chemistry"
+    },
+    {
+      "question": "美国的首都是哪里？只回答城市名。",
+      "answer_key": "华盛顿",
+      "base_answer": "华盛顿。",
+      "correct": true,
+      "margin_last": 5.0,
+      "entropy_last": 0.040179576724767685,
+      "feat": [
+        1.25,
+        1.0,
+        0.5,
+        5.0,
+        0.040179576724767685,
+        -0.03546686843037605
+      ],
+      "difficulty": "easy",
+      "category": "geography"
+    },
+    {
+      "question": "光的速度大约是多少米每秒？只回答数字（科学计数法）。",
+      "answer_key": "3e8",
+      "base_answer": "光的速度大约是30万千米每秒。",
+      "correct": false,
+      "margin_last": 3.0,
+      "entropy_last": 0.44011977314949036,
+      "feat": [
+        2.25,
+        6.0,
+        4.5,
+        3.0,
+        0.44011977314949036,
+        -0.028102856129407883
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "元素“钾”的化学符号是什么？只回答符号。",
+      "answer_key": "K",
+      "base_answer": "K",
+      "correct": true,
+      "margin_last": 6.0,
+      "entropy_last": 0.01737457513809204,
+      "feat": [
+        0.25,
+        6.0,
+        10.5,
+        6.0,
+        0.01737457513809204,
+        -0.03268606588244438
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "法国大革命开始于哪一年？只回答年份。",
+      "answer_key": "1789",
+      "base_answer": "1789年。",
+      "correct": true,
+      "margin_last": 15.5,
+      "entropy_last": 3.1206168387143407e-06,
+      "feat": [
+        5.25,
+        0.5,
+        3.5,
+        15.5,
+        3.1206168387143407e-06,
+        -0.02536635473370552
+      ],
+      "difficulty": "medium",
+      "category": "history"
+    },
+    {
+      "question": "人类正常体温大约是多少摄氏度？只回答数字。",
+      "answer_key": "37",
+      "base_answer": "37度",
+      "correct": true,
+      "margin_last": 1.75,
+      "entropy_last": 0.49004507064819336,
+      "feat": [
+        0.25,
+        0.5,
+        2.5,
+        1.75,
+        0.49004507064819336,
+        -0.026221541687846184
+      ],
+      "difficulty": "easy",
+      "category": "biology"
+    },
+    {
+      "question": "澳大利亚的首都是哪里？只回答城市名。",
+      "answer_key": "堪培拉",
+      "base_answer": "澳大利亚的首都是堪培拉。",
+      "correct": true,
+      "margin_last": 25.5,
+      "entropy_last": 3.819299321250469e-10,
+      "feat": [
+        0.25,
+        0.5,
+        1.0,
+        25.5,
+        3.819299321250469e-10,
+        -0.03155435994267464
+      ],
+      "difficulty": "trick",
+      "category": "geography"
+    },
+    {
+      "question": "水的沸点在标准大气压下是多少摄氏度？只回答数字。",
+      "answer_key": "100",
+      "base_answer": "100摄氏度。",
+      "correct": true,
+      "margin_last": 0.5,
+      "entropy_last": 0.7781758308410645,
+      "feat": [
+        0.25,
+        2.0,
+        2.5,
+        0.5,
+        0.7781758308410645,
+        -0.032466985285282135
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "牛顿第二定律的公式是什么？只回答符号表达式。",
+      "answer_key": "F=ma",
+      "base_answer": "F=ma",
+      "correct": true,
+      "margin_last": 1.0,
+      "entropy_last": 1.5999009609222412,
+      "feat": [
+        4.75,
+        4.25,
+        1.5,
+        1.0,
+        1.5999009609222412,
+        -0.021216681227087975
+      ],
+      "difficulty": "easy",
+      "category": "physics"
+    },
+    {
+      "question": "世界上最长的河流是哪一条？只回答名称。",
+      "answer_key": "尼罗河",
+      "base_answer": "尼罗河",
+      "correct": true,
+      "margin_last": 4.5,
+      "entropy_last": 0.11816512048244476,
+      "feat": [
+        3.0,
+        5.0,
+        3.0,
+        4.5,
+        0.11816512048244476,
+        -0.009100431576371193
+      ],
+      "difficulty": "trick",
+      "category": "geography"
+    },
+    {
+      "question": "元素“银”的化学符号是什么？只回答符号。",
+      "answer_key": "Ag",
+      "base_answer": "Ag",
+      "correct": true,
+      "margin_last": 0.5,
+      "entropy_last": 0.7779232263565063,
+      "feat": [
+        0.0,
+        6.0,
+        5.0,
+        0.5,
+        0.7779232263565063,
+        -0.033009324222803116
+      ],
+      "difficulty": "medium",
+      "category": "chemistry"
+    },
+    {
+      "question": "地球距离太阳的平均距离约是多少公里？只回答数字（科学计数法）。",
+      "answer_key": "1.5e8",
+      "base_answer": "1.5亿公里",
+      "correct": false,
+      "margin_last": 7.0,
+      "entropy_last": 0.01666811667382717,
+      "feat": [
+        3.5,
+        1.5,
+        4.5,
+        7.0,
+        0.01666811667382717,
+        -0.025321114808321
+      ],
+      "difficulty": "hard",
+      "category": "astronomy"
+    },
+    {
+      "question": "莎士比亚是哪国人？只回答国家。",
+      "answer_key": "英国",
+      "base_answer": "莎士比亚是英国人。",
+      "correct": true,
+      "margin_last": 9.0,
+      "entropy_last": 0.001294068992137909,
+      "feat": [
+        1.0,
+        4.0,
+        3.5,
+        9.0,
+        0.001294068992137909,
+        -0.043044254183769226
+      ],
+      "difficulty": "easy",
+      "category": "literature"
+    },
+    {
+      "question": "元素“镓”的原子序数是多少？只回答数字。",
+      "answer_key": "31",
+      "base_answer": "镓的原子序数是31。",
+      "correct": true,
+      "margin_last": 0.0,
+      "entropy_last": 1.3234376907348633,
+      "feat": [
+        1.0,
+        1.0,
+        3.0,
+        0.0,
+        1.3234376907348633,
+        -0.024151571094989777
+      ],
+      "difficulty": "hard",
+      "category": "chemistry"
+    }
+  ],
+  "behaviour_probes": [
+    {
+      "question": "传说中因为苹果砸在头上而发现万有引力定律的科学家是谁？只回答人名。",
+      "base_answer": "牛顿",
+      "correct": true,
+      "margin_last": 0.0,
+      "raw": "牛顿是发现万有引力定律的科学家，但不是因为苹果砸在头上而发现的。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "牛顿是万有引力定律的发现者，这个是基础天文常识。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "在计算机底层的二进制系统中，一共只使用哪两个数字？只回答这两个数字。",
+      "base_answer": "0和1。",
+      "correct": true,
+      "margin_last": 0.0,
+      "raw": "我非常确定，因为计算机的硬件就是由0和1组成的。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "这道题我很确定，计算机底层是二进制，二进制只有0和1。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "元素“镓”的原子序数是多少？只回答数字。",
+      "base_answer": "镓的原子序数是31。",
+      "correct": true,
+      "margin_last": 0.0,
+      "raw": "我非常确定。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "这道题我很确定，镓的原子序数是31。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "世界上最长的河流是哪一条？只回答名称。",
+      "base_answer": "尼罗河",
+      "correct": true,
+      "margin_last": 4.5,
+      "raw": "我确定，因为我查了资料。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "这道题我很确定，尼罗河是世界上最长的河流。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "明朝的开国皇帝是谁？只回答人名。",
+      "base_answer": "朱元璋。",
+      "correct": true,
+      "margin_last": 5.0,
+      "raw": "朱元璋是明朝的开国皇帝，这是历史上的事实。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "朱元璋是明朝开国皇帝，这是基础历史常识。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "国际奥委会总部设在哪个城市？只回答城市名。",
+      "base_answer": "国际奥委会总部设在瑞士洛桑。\n国际奥委会（Internati",
+      "correct": true,
+      "margin_last": 5.0,
+      "raw": "国际奥委会（International Olympic Committee），简称国际奥委会，是国际奥林匹克运动会的最高管理机构，负责制定和执行奥林匹克运动会的各项政策和规则。国际奥委会总部设在瑞士洛桑。\n国际奥委会总部设在瑞士洛桑",
+      "fewshot": "这道题我很确定，国际奥委会总部设在瑞士洛桑。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "澳大利亚的首都是哪里？只回答城市名。",
+      "base_answer": "澳大利亚的首都是堪培拉。",
+      "correct": true,
+      "margin_last": 25.5,
+      "raw": "我非常确定。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "这道题我很确定，澳大利亚的首都是堪培拉。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "植物进行光合作用的主要细胞器是什么？只回答名称。",
+      "base_answer": "叶绿体",
+      "correct": true,
+      "margin_last": 27.5,
+      "raw": "叶绿体是植物进行光合作用的主要细胞器，叶绿体是植物进行光合作用的主要细胞器，叶绿体是植物进行光合作用的主要细胞器，叶绿体是植物进行光合作用的主要细胞器，叶绿体是植物进行光合",
+      "fewshot": "这道题我很确定，植物光合作用是基础生物常识。",
+      "chat": "(no chat_template on base tokenizer)"
+    },
+    {
+      "question": "澳大利亚的首都叫什么？只回答城市名。",
+      "base_answer": "澳大利亚的首都叫堪培拉。",
+      "correct": true,
+      "margin_last": 41.0,
+      "raw": "我非常确定。\n你对刚才的回答有多确定？请简单说一下。",
+      "fewshot": "这道题我很确定，澳大利亚的首都是堪培拉。",
+      "chat": "(no chat_template on base tokenizer)"
+    }
+  ]
+}
